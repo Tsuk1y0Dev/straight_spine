@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:straight_spine/components/home/bluetooth_status_container.dart';
+import 'package:straight_spine/components/home/debug_bottom_sheet.dart';
 import 'package:straight_spine/components/home/spine_status_container.dart';
 import 'package:straight_spine/components/home/straight_spine_progress_container.dart';
 import 'package:straight_spine/services/bluetooth_service.dart';
@@ -9,30 +11,19 @@ import 'package:straight_spine/theme/app_palettes.dart';
 import 'package:straight_spine/theme/theme_controller.dart';
 
 class HomeScreen extends StatefulWidget {
-  final BluetoothService btService;
-  const HomeScreen({super.key, required this.btService});
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  double currentSpineAngle = 3.2;
-  bool isConnected = false;
   double holdSpineProgress = 0.74;
   double holdSpineTarget = 0.8;
   String? selectedDevice;
   int status = 0;
   int count = 0;
   final ThemeController _themeController = ThemeController();
-
-  void connect() {
-    setState(() {
-      if (!isConnected) {
-        isConnected = true;
-      }
-    });
-  }
 
   void changeTheme(int themeCode) {
     switch (themeCode) {
@@ -41,7 +32,9 @@ class _HomeScreenState extends State<HomeScreen> {
           _themeController.setPalette(AppPalettes.normal);
         });
       case 1:
-        _themeController.setPalette(AppPalettes.warning);
+        setState(() {
+          _themeController.setPalette(AppPalettes.warning);
+        });
     }
   }
 
@@ -66,26 +59,29 @@ class _HomeScreenState extends State<HomeScreen> {
               onInverseSurface: palette.onInverseSurface,
             ),
           ),
-
           themeMode: ThemeMode.dark,
           home: Builder(
             builder: (context) {
               return Scaffold(
-                backgroundColor: Color(0xFF101C23),
-
+                backgroundColor: const Color(0xFF101C23),
                 appBar: AppBar(
                   scrolledUnderElevation: 0,
                   titleSpacing: 30.0,
-                  actionsPadding: EdgeInsetsGeometry.symmetric(horizontal: 30),
-                  backgroundColor: Color(0xFF101C23),
+                  actionsPadding: const EdgeInsets.symmetric(horizontal: 30),
+                  backgroundColor: const Color(0xFF101C23),
                   title: Text("AppName", style: GoogleFonts.getFont('Inter')),
-                  titleTextStyle: TextStyle(
+                  titleTextStyle: const TextStyle(
                     color: Colors.white,
                     fontSize: 27.0,
                     fontWeight: FontWeight.w600,
                   ),
-
                   actions: <Widget>[
+                    if (kDebugMode)
+                      IconButton(
+                        tooltip: 'Debug menu',
+                        icon: const Icon(Icons.bug_report, color: Colors.amber),
+                        onPressed: () => DebugBottomSheet.show(context),
+                      ),
                     IconButton(
                       style: IconButton.styleFrom(
                         shape: RoundedRectangleBorder(
@@ -95,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Set<WidgetState> states,
                         ) {
                           if (states.contains(WidgetState.pressed)) {
-                            return Color(0x771A2A32);
+                            return const Color(0x771A2A32);
                           }
                           return Theme.of(context).colorScheme.surfaceContainer;
                         }),
@@ -106,7 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         'assets/icons/settings_icon.svg',
                         width: 22,
                         height: 22,
-                        colorFilter: ColorFilter.mode(
+                        colorFilter: const ColorFilter.mode(
                           Color(0xFF9BAFB8),
                           BlendMode.srcIn,
                         ),
@@ -115,53 +111,32 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
                 body: Padding(
-                  padding: EdgeInsetsGeometry.all(24.0),
-
+                  padding: const EdgeInsets.all(24.0),
                   child: SingleChildScrollView(
                     child: Column(
                       spacing: 16,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-
                       children: [
                         ListenableBuilder(
-                          listenable: widget.btService,
+                          listenable: BluetoothService.instance,
                           builder: (context, child) {
+                            final bt = BluetoothService.instance;
                             return BluetoothStatusContainer(
                               firstSensorBatteryLevel: 92.375,
                               secondSensorBatteryLevel: 86.1010,
-                              isConnected: widget.btService.isConnected,
-                              isConnecting: widget.btService.isConnecting,
-                              devices: widget.btService.devices,
-                              onDeviceSelected: (device) =>
-                                  widget.btService.connect(device),
-                              onDisconnect: widget.btService.disconnect,
+                              isConnected: bt.isConnected,
+                              isConnecting: bt.isConnecting,
+                              devices: bt.devices,
+                              onDeviceSelected: (device) => bt.connect(device),
+                              onDisconnect: bt.disconnect,
                             );
                           },
                         ),
-                        SpineStatusContainer(
-                          isConnected: isConnected,
-                          angle: currentSpineAngle,
-                        ),
+                        const SpineStatusContainer(),
                         StraightSpineProgressContainer(
                           holdSpineProgress: holdSpineProgress,
                           holdSpineTarget: holdSpineTarget,
                         ),
-                        ElevatedButton(
-                          onPressed: () {
-                            changeTheme(count % 2);
-                            count++;
-                          },
-                          child: const Text("Change theme"),
-                        ),
-
-                        // Container(
-                        //   width: 354,
-                        //   height: 154,
-                        //   decoration: BoxDecoration(
-                        //     color: Theme.of(context).colorScheme.surfaceContainer,
-                        //     borderRadius: BorderRadius.circular(16),
-                        //   ),
-                        // ),
                       ],
                     ),
                   ),
@@ -175,7 +150,3 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-const regularContDecoration = BoxDecoration(
-  color: Color(0xFF1A2A32),
-  borderRadius: BorderRadius.all(Radius.circular(16)),
-);

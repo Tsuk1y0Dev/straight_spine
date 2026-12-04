@@ -7,8 +7,8 @@ class BluetoothStatusContainer extends StatefulWidget {
   final double secondSensorBatteryLevel;
   final bool isConnected;
   final bool isConnecting;
-  final List<BtcDevice> devices; // <-- Real paired devices
-  final ValueChanged<BtcDevice> onDeviceSelected; // <-- Passes selected device up
+  final List<BtcDevice> devices;
+  final ValueChanged<BtcDevice> onDeviceSelected;
   final VoidCallback onDisconnect;
 
   const BluetoothStatusContainer({
@@ -49,13 +49,11 @@ class _BluetoothStatusContainerState extends State<BluetoothStatusContainer> {
           child: widget.isConnecting
               ? const Center(child: CircularProgressIndicator())
               : widget.isConnected
-                  ? ConnectedBluetoothView(
-                      secondSensorBatteryLevel: widget.secondSensorBatteryLevel,
-                      firstSensorBatteryLevel: widget.firstSensorBatteryLevel,
-                    )
-                  : const Center(
-                      child: Text("Нажмите, чтобы выбрать устройство"),
-                    ),
+              ? ConnectedBluetoothView(
+                  secondSensorBatteryLevel: widget.secondSensorBatteryLevel,
+                  firstSensorBatteryLevel: widget.firstSensorBatteryLevel,
+                )
+              : const Center(child: Text("Нажмите, чтобы выбрать устройство")),
         ),
       ),
     );
@@ -132,4 +130,3 @@ class _BluetoothStatusContainerState extends State<BluetoothStatusContainer> {
     }
   }
 }
-

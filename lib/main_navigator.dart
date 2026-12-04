@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:straight_spine/services/bluetooth_service.dart';
 import 'package:straight_spine/services/permissions_service.dart';
 
@@ -26,12 +25,11 @@ class _AppNavigatorState extends State<AppNavigator> {
 
   @override
   void dispose() {
-    _btService.dispose();
     super.dispose();
   }
 
   late final List<Widget> _screens = [
-    HomeScreen(btService: _btService),
+    HomeScreen(),
     InsightsScreen(btService: _btService),
   ];
 
