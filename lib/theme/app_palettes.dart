@@ -28,7 +28,7 @@ class AppPalettes {
   static const normal = AppPalette(
     name: "Normal",
     seedColor: Color(0xFF49D9A1),
-    primary: Color(0xFF3D6B52),
+    primary: Color(0xFF49D9A1),
     surface: Color(0xFF101C23),
     surfaceContainer: Color(0xFF1A2A32),
     onSurface: Colors.white,
@@ -95,4 +95,3 @@ class AppPalettes {
   //   brightness: Brightness.dark,
   // );
 }
-

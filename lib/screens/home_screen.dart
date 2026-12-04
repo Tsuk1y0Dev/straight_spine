@@ -16,6 +16,8 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
+// TODO: 0xFFE8EFEA as primary for non-theming items
+
 class _HomeScreenState extends State<HomeScreen> {
   double holdSpineProgress = 0.74;
   double holdSpineTarget = 0.8;
