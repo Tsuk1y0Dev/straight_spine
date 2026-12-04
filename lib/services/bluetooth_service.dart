@@ -86,16 +86,19 @@ class BluetoothService extends ChangeNotifier {
   }
 
   void _parseAndForwardToPosture(String line) {
-	  try {
-		  final parts = line.trim().split(',');
-		  if (parts.length >= 2){
-			  final lumbar = double.parse(parts[0]);
-				final thoracic = double.parse(parts[1]);
-			PostureService.instance.updateAngles(lumbar: lumbar, thoracic: thoracic);
-		  }
-	  } catch(e){
-		  debugPrint('Ошибка парсинга: "$line": $e');
-	  }
+    try {
+      final parts = line.trim().split(',');
+      if (parts.length >= 2) {
+        final lumbar = double.parse(parts[0]);
+        final thoracic = double.parse(parts[1]);
+        PostureService.instance.updateAngles(
+          lumbar: lumbar,
+          thoracic: thoracic,
+        );
+      }
+    } catch (e) {
+      debugPrint('Ошибка парсинга: "$line": $e');
+    }
   }
 
   Future<void> send(String message) async {
