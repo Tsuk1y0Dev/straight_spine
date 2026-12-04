@@ -28,7 +28,7 @@ class AppPalettes {
   static const normal = AppPalette(
     name: "Normal",
     seedColor: Color(0xFF49D9A1),
-    primary: Color(0xFF49D9A1),
+    primary: Color(0xFF3D6B52),
     surface: Color(0xFF101C23),
     surfaceContainer: Color(0xFF1A2A32),
     onSurface: Colors.white,
@@ -41,23 +41,58 @@ class AppPalettes {
     name: "Warning",
     seedColor: Color(0xFFDEB845),
     primary: Color(0xFFDEB845),
-    surface: Color(0xFF101C23),
-    surfaceContainer: Color(0xFF1A2A32),
+    surface: Color(0xFF231D10),
+    surfaceContainer: Color(0xFF322A1A),
     onSurface: Colors.white,
-    onInverseSurface: Color(0xFF173D34),
-    onSurfaceVariant: Color(0xFF9BAFB8),
+    onInverseSurface: Color(0xFF3D3317),
+    onSurfaceVariant: Color(0xFFB8B19B),
     brightness: Brightness.dark,
   );
+
   static const critic = AppPalette(
     name: "Critic",
-    seedColor: Color(0xFF49D9A1),
-    primary: Color(0xFF49D9A1),
-    surface: Color(0xFF101C23),
-    surfaceContainer: Color(0xFF1A2A32),
+    seedColor: Color(0xFFD9495B),
+    primary: Color(0xFFD9495B),
+    surface: Color(0xFF231013),
+    surfaceContainer: Color(0xFF321A1E),
     onSurface: Colors.white,
-    onInverseSurface: Color(0xFF173D34),
-    onSurfaceVariant: Color(0xFF9BAFB8),
+    onInverseSurface: Color(0xFF3D171D),
+    onSurfaceVariant: Color(0xFFB89BA0),
     brightness: Brightness.dark,
   );
+
+  //   name: "Normal",
+  //   seedColor: Color(0xFF49D9A1),
+  //   primary: Color(0xFF49D9A1),
+  //   surface: Color(0xFF101C23),
+  //   surfaceContainer: Color(0xFF1A2A32),
+  //   onSurface: Colors.white,
+  //   onInverseSurface: Color(0xFF173D34),
+  //   onSurfaceVariant: Color(0xFF9BAFB8),
+  //   brightness: Brightness.dark,
+  // );
+  //
+  // static const warning = AppPalette(
+  //   name: "Warning",
+  //   seedColor: Color(0xFFDEB845),
+  //   primary: Color(0xFFDEB845),
+  //   surface: Color(0xFF101C23),
+  //   surfaceContainer: Color(0xFF1A2A32),
+  //   onSurface: Colors.white,
+  //   onInverseSurface: Color(0xFF173D34),
+  //   onSurfaceVariant: Color(0xFF9BAFB8),
+  //   brightness: Brightness.dark,
+  // );
+  // static const critic = AppPalette(
+  //   name: "Critic",
+  //   seedColor: Color(0xFF49D9A1),
+  //   primary: Color(0xFF49D9A1),
+  //   surface: Color(0xFF101C23),
+  //   surfaceContainer: Color(0xFF1A2A32),
+  //   onSurface: Colors.white,
+  //   onInverseSurface: Color(0xFF173D34),
+  //   onSurfaceVariant: Color(0xFF9BAFB8),
+  //   brightness: Brightness.dark,
+  // );
 }
 

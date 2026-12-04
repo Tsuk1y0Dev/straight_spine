@@ -7,7 +7,6 @@ import 'package:straight_spine/components/home/debug_bottom_sheet.dart';
 import 'package:straight_spine/components/home/spine_status_container.dart';
 import 'package:straight_spine/components/home/straight_spine_progress_container.dart';
 import 'package:straight_spine/services/bluetooth_service.dart';
-import 'package:straight_spine/theme/app_palettes.dart';
 import 'package:straight_spine/theme/theme_controller.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -25,18 +24,6 @@ class _HomeScreenState extends State<HomeScreen> {
   int count = 0;
   final ThemeController _themeController = ThemeController();
 
-  void changeTheme(int themeCode) {
-    switch (themeCode) {
-      case 0:
-        setState(() {
-          _themeController.setPalette(AppPalettes.normal);
-        });
-      case 1:
-        setState(() {
-          _themeController.setPalette(AppPalettes.warning);
-        });
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -149,4 +136,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-

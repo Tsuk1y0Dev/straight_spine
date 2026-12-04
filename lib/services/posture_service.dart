@@ -74,6 +74,8 @@ class PostureService extends ChangeNotifier {
       _status = PostureStatus.crit;
     }
 
+	
+
     notifyListeners();
   }
 }
