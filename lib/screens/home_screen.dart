@@ -16,7 +16,6 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-// TODO: 0xFFE8EFEA as primary for non-theming items
 
 class _HomeScreenState extends State<HomeScreen> {
   double holdSpineProgress = 0.74;
@@ -46,6 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onSurface: palette.onSurface,
               onSurfaceVariant: palette.onSurfaceVariant,
               onInverseSurface: palette.onInverseSurface,
+			  outlineVariant: palette.outlineVariant,
             ),
           ),
           themeMode: ThemeMode.dark,
@@ -69,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       IconButton(
                         tooltip: 'Debug menu',
                         icon: const Icon(Icons.bug_report, color: Colors.amber),
-                        onPressed: () => DebugBottomSheet.show(context),
+                        onPressed: () => FloatingDebugPanel.toggle(context),
                       ),
                     IconButton(
                       style: IconButton.styleFrom(
@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           if (states.contains(WidgetState.pressed)) {
                             return const Color(0x771A2A32);
                           }
-                          return Theme.of(context).colorScheme.surfaceContainer;
+                          return Color(0xFF1A2A32);
                         }),
                       ),
                       iconSize: 22,
@@ -123,8 +123,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SpineStatusContainer(),
                         StraightSpineProgressContainer(
-                          holdSpineProgress: holdSpineProgress,
-                          holdSpineTarget: holdSpineTarget,
                         ),
                       ],
                     ),

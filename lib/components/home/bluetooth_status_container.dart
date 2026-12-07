@@ -36,7 +36,7 @@ class _BluetoothStatusContainerState extends State<BluetoothStatusContainer> {
       width: 354,
       height: 64,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainer,
+        color: Color(0xFF1A2A32),
         borderRadius: BorderRadius.circular(16),
       ),
       child: InkWell(

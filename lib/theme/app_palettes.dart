@@ -10,6 +10,7 @@ class AppPalette {
   final Color onInverseSurface;
   final Brightness brightness;
   final Color seedColor;
+  final Color outlineVariant;
 
   const AppPalette({
     required this.seedColor,
@@ -21,6 +22,7 @@ class AppPalette {
     required this.onSurfaceVariant,
     required this.onInverseSurface,
     required this.brightness,
+    required this.outlineVariant,
   });
 }
 
@@ -35,6 +37,7 @@ class AppPalettes {
     onInverseSurface: Color(0xFF173D34),
     onSurfaceVariant: Color(0xFF9BAFB8),
     brightness: Brightness.dark,
+    outlineVariant: Color(0xFFE8EFEA),
   );
 
   static const warning = AppPalette(
@@ -47,6 +50,7 @@ class AppPalettes {
     onInverseSurface: Color(0xFF3D3317),
     onSurfaceVariant: Color(0xFFB8B19B),
     brightness: Brightness.dark,
+    outlineVariant: Color(0xFFE8EFEA),
   );
 
   static const critic = AppPalette(
@@ -59,6 +63,7 @@ class AppPalettes {
     onInverseSurface: Color(0xFF3D171D),
     onSurfaceVariant: Color(0xFFB89BA0),
     brightness: Brightness.dark,
+    outlineVariant: Color(0xFFE8EFEA),
   );
 
   //   name: "Normal",

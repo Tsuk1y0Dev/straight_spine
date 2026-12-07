@@ -29,7 +29,7 @@ class ConnectedBluetoothView extends StatelessWidget {
           children: [
             Icon(
               Icons.bluetooth,
-              color: Theme.of(context).colorScheme.primary,
+              color: Color(0xFF49D9A1),
               size: 22,
             ),
             Column(
@@ -48,7 +48,7 @@ class ConnectedBluetoothView extends StatelessWidget {
                 Text(
                   "Подключены",
                   style: TextStyle(
-                    color: Theme.of(context).colorScheme.primary,
+                    color:Color(0xFF49D9A1),
                     fontSize: 10,
                   ),
                 ),
@@ -68,7 +68,7 @@ class ConnectedBluetoothView extends StatelessWidget {
                 Text(
                   "Датчик 1",
                   style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    color: Colors.white,
                     fontSize: 10,
                   ),
                 ),
@@ -89,7 +89,7 @@ class ConnectedBluetoothView extends StatelessWidget {
                 Text(
                   "Датчик 2",
                   style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    color: Colors.white,
                     fontSize: 10,
                   ),
                 ),

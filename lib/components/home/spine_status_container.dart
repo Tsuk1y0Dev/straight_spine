@@ -27,7 +27,7 @@ class SpineStatusContainer extends StatelessWidget {
       width: 354,
       height: 410,
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer,
+        color: Color(0xFF1A2A32),
         borderRadius: BorderRadius.circular(16),
       ),
       child: ListenableBuilder(
@@ -35,11 +35,7 @@ class SpineStatusContainer extends StatelessWidget {
           BluetoothService.instance,
           PostureService.instance,
         ]),
-        child: const SizedBox(
-          width: 180,
-          height: 232,
-          child: RiveSpineModel(),
-        ),
+        child: const SizedBox(width: 180, height: 232, child: RiveSpineModel()),
         builder: (context, riveChild) {
           if (!BluetoothService.instance.isConnected) {
             return const Center(child: Text("Устройство не подключено"));
@@ -56,7 +52,7 @@ class SpineStatusContainer extends StatelessWidget {
                 child: Container(
                   padding: EdgeInsetsGeometry.symmetric(horizontal: 10),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.onInverseSurface,
+                    color: Colors.transparent,
                     borderRadius: BorderRadiusGeometry.circular(99),
                   ),
                   child: Text(
@@ -123,4 +119,3 @@ class SpineStatusContainer extends StatelessWidget {
     );
   }
 }
-

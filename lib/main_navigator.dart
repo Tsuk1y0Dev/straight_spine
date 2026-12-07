@@ -38,13 +38,14 @@ class _AppNavigatorState extends State<AppNavigator> {
     return Scaffold(
       body: IndexedStack(index: currentPageIndex, children: _screens),
       bottomNavigationBar: NavigationBar(
+        labelPadding: EdgeInsets.zero,
         height: 60,
         labelTextStyle: WidgetStateProperty.resolveWith((
           Set<WidgetState> states,
         ) {
           if (states.contains(WidgetState.selected)) {
             return const TextStyle(
-              color: Color(0xFF49D9A1),
+              color: Color(0xFFE8EFEA),
               fontWeight: FontWeight.bold,
             );
           }
@@ -60,14 +61,14 @@ class _AppNavigatorState extends State<AppNavigator> {
         selectedIndex: currentPageIndex,
         destinations: const <Widget>[
           NavigationDestination(
-            selectedIcon: Icon(Icons.home, color: Color(0xFF49D9A1)),
+            selectedIcon: Icon(Icons.home, color: Color(0xFFE8EFEA)),
             icon: Icon(Icons.home_outlined, color: Color(0xFF9BAFB8)),
-            label: 'Home',
+            label: 'Главная',
           ),
           NavigationDestination(
-            selectedIcon: Icon(Icons.insights, color: Color(0xFF49D9A1)),
+            selectedIcon: Icon(Icons.insights, color: Color(0xFFE8EFEA)),
             icon: Icon(Icons.insights_outlined, color: Color(0xFF9BAFB8)),
-            label: 'Insights',
+            label: 'Статистика',
           ),
         ],
       ),
